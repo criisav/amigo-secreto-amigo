@@ -159,34 +159,38 @@ function App() {
 
   };
 
-const handleCreateDraw = async () => {
-  if (participants.length < 2) {
-    setError("Necesitas al menos 2 participantes.");
-    return;
-  }
+  const handleCreateDraw = async () => {
+    if (participants.length < 2) {
+      setError("Necesitas al menos 2 participantes.");
+      return;
+    }
 
-  const confirmed = window.confirm(
-    "¿Deseas realizar un nuevo sorteo?\n\n" +
-    "Se cambiarán las asignaciones de TODOS los participantes y se reemplazarán los resultados anteriores.\n\n" +
-    "¿Deseas continuar?"
-  );
+    const confirmed = window.confirm(
+      "¿Deseas realizar un nuevo sorteo?\n\n" +
+      "Se cambiarán las asignaciones de TODOS los participantes y se reemplazarán los resultados anteriores.\n\n" +
+      "¿Deseas continuar?"
+    );
 
-  if (!confirmed) return;
+    if (!confirmed) return;
 
-  setLoading(true);
-  setError("");
+    setLoading(true);
+    setError("");
 
-  try {
-    await createDraw(participants);
+    try {
+      await createDraw(participants);
 
-    alert("¡El nuevo sorteo se realizó correctamente! 🎁");
-  } catch (err) {
-    console.error("Error realizando el sorteo:", err);
-    setError(err.message || "No se pudo realizar el sorteo.");
-  } finally {
-    setLoading(false);
-  }
-};
+      alert("¡El nuevo sorteo se realizó correctamente! 🎁");
+    } catch (err) {
+      console.error("Error realizando el sorteo:", err);
+      setError(err.message || "No se pudo realizar el sorteo.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+
+
+
 
 
 
@@ -197,7 +201,9 @@ const handleCreateDraw = async () => {
       <header className="navbar">
         <div className="brand">
           <span className="brand-icon">✦</span>
-          <span>Amigo <span>Secreto</span> </span>
+          <span>Amigo Secreto | <span>Familia España</span>  </span>
+          <span className="hero-decoration">✦</span>
+
         </div>
 
         <span className="year">EDICIÓN 2026</span>
@@ -500,47 +506,72 @@ const handleCreateDraw = async () => {
         )}
 
         {view === "result" && (
-  <div className="result-card">
-    <div className="result-decoration">🎄</div>
+          <div className="result-card">
+            <div className="result-decoration">🎄</div>
 
-    <p className="result-subtitle">
-      AMIGO SECRETO 2026
-    </p>
+            <p className="result-subtitle">
+              AMIGO SECRETO 2026
+            </p>
 
-    <h2>¡Se está generando tu amigo secreto, esto puede tardar unos minutos!</h2>
+            <h2>¡Se está generando tu amigo secreto, esto puede tardar unos minutos!</h2>
 
-    <p className="result-description">
-      La persona que te corresponde es...
-    </p>
+            <p className="result-description">
+              La persona que te corresponde es...
+            </p>
 
-    <div className="recipient-box">
-      <span>🎁</span>
-      <h1>{assignment?.recipientName}</h1>
-    </div>
 
-    <p className="result-secret">
-      🤫 Recuerda mantenerlo en secreto y no compartir tus datos con nadie.
-    </p>
 
-    <button
-      className="btn btn-gold"
-      onClick={() => {
-        setView("participant");
-        setParticipantPin("");
-        setAssignment(null);
-      }}
-    >
-      Volver
-    </button>
-  </div>
-)}
+            <div className="recipient-box">
+              <span>🎁</span>
+              <h1>{assignment?.recipientName}</h1>
+            </div>
+
+            <p className="result-secret">
+              Recuerda que el presupuesto del regalo es de <strong>20€-30€!</strong> </p>
+
+            <p className="result-secret">
+              y recuerda mantener el secreto contigo.</p>
+
+            <button
+              className="btn btn-gold"
+              onClick={() => {
+                setView("participant");
+                setParticipantPin("");
+                setAssignment(null);
+              }}
+            >
+              Volver
+            </button>
+          </div>
+        )}
 
 
         {error && <div className="error-message">{error}</div>}
       </section>
 
       <footer>
-        <p>HECHO POR: CAVA</p>
+        <p>HECHO POR: Cristian Villamil Andrade</p>
+
+        <div className="footer-social">
+          <a
+            href="https://www.instagram.com/criisav/"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Instagram"
+          >
+            <i className="fa-brands fa-instagram"></i>
+          </a>
+
+          <a
+            href="https://wa.me/573025892278"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="WhatsApp"
+          >
+            <i className="fa-brands fa-whatsapp"></i>
+          </a>
+        </div>
+
         <span>✦ FELIZ NAVIDAD 2026 ✦</span>
       </footer>
     </main>
